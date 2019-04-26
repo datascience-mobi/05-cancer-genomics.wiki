@@ -1,6 +1,6 @@
-#Getting Started 
+# Getting Started 
 
-##Getting the data loaded and first steps
+## Getting the data loaded and first steps
 
 Prerequisites:
 
