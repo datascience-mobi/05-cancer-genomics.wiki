@@ -1,4 +1,4 @@
-# Getting Started 
+# Getting Started
 
 ## Getting the data loaded and first steps
 
@@ -36,6 +36,7 @@ Lets have a look at the genes table.
 > dim(Gene_data_frame)
 [1] 56187    30
 ```
+
 There are 56187 rows and 30 columns in this dataframe. In the following I will give the columnnames and explain them:
 
 | Name |   Explaination |
