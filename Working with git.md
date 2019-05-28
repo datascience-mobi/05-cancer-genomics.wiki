@@ -186,4 +186,136 @@ If we now would do `git push` this will publish the changes to the github reposi
 
 In case you there are new changes on github you want to download you can use `git pull` to get these and add them. However, this may fail if you had made changes to your local repository causing a merge conflict. How to resolve these is a bit to much to go over now, but since most git tutorials cover this I strongly recommend you go over this in an interactive tutorial of your choice (or the one linked above).
 
-I will soon add a chapter on branches here and working with branches. Also some useful links are also on the [Project Description Page](https://github.com/datascience-mobi/05-cancer-genomics). Especially the git flight rules can help you if you want to do something with git but don't know how.
+Also some useful links are also on the [Project Description Page](https://github.com/datascience-mobi/05-cancer-genomics). Especially the git flight rules can help you if you want to do something with git but don't know how.
+
+## Branches and Merge Conflicts
+
+Another cool page are the [Github Guides](https://guides.github.com/) with short introductions to a variety of topics. Take a look at the description of the [Github flow](https://guides.github.com/introduction/flow/). This gives a short explanation how the github development workflow is meant to work. Briefly, create a branch when working on a feature, develop and review it on the branch and then merge it into the master branch once it is done. If there are changes on the master branch, git will automatically try to merge these. However, in case the branch to merged and the master branch have changes on the same line or have changed file names, you will get a [merge conflict](https://help.github.com/en/articles/about-merge-conflicts).
+
+As an example I have created a merge conflict artificially in the my group 1 repository. All I did was edit the same line in the same file on both branches, now git does not know which change is the correct one:
+
+```bash
+heyer~/teaching/project-05-group-01$ git status
+On branch master
+Your branch is ahead of 'origin/master' by 2 commits.
+  (use "git push" to publish your local commits)
+nothing to commit, working tree clean
+heyer~/teaching/project-05-group-01$ cat Data_loading.R 
+library(dplyr)
+
+# I loaded a random library
+
+x <- c(1,3,5)
+
+y <- x*3 +20
+
+print(x)
+
+
+heyer~/teaching/project-05-group-01$ git checkout new_feature
+Switched to branch 'new_feature'
+heyer~/teaching/project-05-group-01$ cat Data_loading.R 
+library(dplyr)
+
+# I loaded a random library
+
+x <- c(1,3,5)
+
+y <- x*3 + 15
+
+print(x)
+
+
+heyer~/teaching/project-05-group-01$ 
+```
+
+Now I will attempt to merge the the changes from the master branch to `new_feature` and it will fail.
+
+
+```bash
+heyer~/teaching/project-05-group-01$ git merge new_feature master
+Auto-merging Data_loading.R
+CONFLICT (content): Merge conflict in Data_loading.R
+Automatic merge failed; fix conflicts and then commit the result.
+heyer~/teaching/project-05-group-01$ 
+```
+
+Lets look at the file
+
+```bash 
+heyer~/teaching/project-05-group-01$ git status
+On branch new_feature
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+
+        both modified:   Data_loading.R
+
+no changes added to commit (use "git add" and/or "git commit -a")
+heyer~/teaching/project-05-group-01$ git diff
+diff --cc Data_loading.R
+index 7df3563,1e012bd..0000000
+--- a/Data_loading.R
++++ b/Data_loading.R
+@@@ -4,7 -4,7 +4,11 @@@ library(dplyr
+  
+  x <- c(1,3,5)
+  
+++<<<<<<< HEAD
+ +y <- x*3 + 15
+++=======
++ y <- x*3 +20
+++>>>>>>> master
+  
+  print(x)
+  
+heyer~/teaching/project-05-group-01$ 
+```
+
+Git has now marked the conflicting changes. On the top is the one on the feature branch on the bottom is the one from the master branch. Now, simply using a text editor I remove the << == and ">>"" markings and keep the change I want. In this case I will keep the change from the master branch so and commit these changes to the new_feature branch.:
+
+```bash
+heyer~/teaching/project-05-group-01$ cat Data_loading.R 
+library(dplyr)
+
+# I loaded a random library
+
+x <- c(1,3,5)
+
+y <- x*3 +20
+
+print(x)
+
+
+heyer~/teaching/project-05-group-01$
+heyer~/teaching/project-05-group-01$ git add -u ## Adds all modified files in repo
+heyer~/teaching/project-05-group-01$ git status
+On branch new_feature
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+
+        modified:   Data_loading.R
+
+heyer~/teaching/project-05-group-01$ git commit
+[new_feature 9c99ba3] Merge branch 'master' into new_feature
+heyer~/teaching/project-05-group-01$ git status
+On branch new_feature
+nothing to commit, working tree clean
+heyer~/teaching/project-05-group-01$ 
+```
+
+Now we will see in `git log` master has been mreged into the new_feature branch. The "the better change" commit is from the master branch and the "Expanded Data loading was the one from the `new_feature` branch.
+
+This was a simple conflict to merge. When working together make sure you regularly merge changes in the master branch into branches you are working on, or it will take you a very long time to fix your merge conflicts.
+
+## More Useful tools
+
+While this quick overview may help answer some basic questions, the best way to get started is to a tutorial so you try the commands yourself. I would recommend that you try to first understand how git works on the command line before trying out tools like github desktop or you will do things without knowing what you are doing and it will make your life hard.
+
+- [git tutorial (DO IT)](https://github.com/jlord/git-it-electron)
+- [Learn git branching tutorial](https://learngitbranching.js.org/)
