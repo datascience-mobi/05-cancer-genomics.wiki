@@ -319,3 +319,13 @@ While this quick overview may help answer some basic questions, the best way to 
 
 - [git tutorial (DO IT)](https://github.com/jlord/git-it-electron)
 - [Learn git branching tutorial](https://learngitbranching.js.org/)
+
+## Writing meaningful commit(s) (messages)
+![git_commit](https://imgs.xkcd.com/comics/git_commit.png)
+
+I see that some groups are now slowly ramping up their activity on git. However, some of you are pushing huge amounts of commits with only minimal changes and are reusing the same commit messages. Try to find a balance in the amount of changes you pack in one commit. Putting a single line edit into one commit is overkill, but don't just commit once every two months. 
+
+Related to this, try to write meaningful commit messages. Don't just spam 'Updated XYZ.R script' 20 times when making changes. First, try to aggregate changes that are related so that you can but them into one commit and describe them.
+Especially when you look at your `git log` you want to give your commits sensible names so you can quickly locate and which step which changes were made and not just be looking at the same message repeated again and again.
+
+If you check online you can find guidelines and tips for writing meaningful commit messages. I won't expect you to adhere to these strictly, but if you are interested in bioinformatics or contributing to open source projects I linked one such guideline [here](https://chris.beams.io/posts/git-commit/)
